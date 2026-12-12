@@ -64,6 +64,11 @@ content:
         required: true
         description: https://로 시작하는 전체 주소를 넣어 주세요.
 
+      - name: description
+        label: 플랫폼 소개
+        type: string
+        description: 홈페이지에 보이는 한 줄 소개예요. 비워 두면 기본 문구가 나와요.
+
   - name: gallery
     label: 이미지 앨범
     type: file
