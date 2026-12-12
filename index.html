@@ -810,6 +810,19 @@ button.tw-tag{border:0;cursor:pointer;font-family:var(--bd2);font-size:12.5px}
 .tw-hash{background:transparent;padding:2px 4px;color:var(--f-accent);font-weight:700}
 @media(max-width:600px){.feed-cat{font-size:12px;padding:6px 10px}}
 </style>
+<style id="text-cards">
+/* 홈 카드: 글자만 */
+.hcard{justify-content:center;min-height:150px;padding:22px 18px}
+.hc-t{gap:10px}
+.hcard b{font-size:clamp(20px,2.4vw,26px)}
+.hcard small{font-size:14px}
+@media(max-width:700px){.hcard{min-height:0;padding:18px 16px;text-align:center;justify-content:center}}
+/* 잡담: 더 많은 이야기를 위에, 안내 고정 표시 */
+.feed-more{margin:0;padding:0;border:0}
+.feed-more h4{margin:0 0 4px}
+.feed-more .feed-link{margin-top:4px}
+.tw-pin{padding:2px 8px;background:var(--f-accent);color:#fff;font-weight:700;border-radius:999px}
+</style>
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -1095,7 +1108,7 @@ function home(){
   where='home';setLoc('HOME');scene.className='scene home';frame.classList.add('hm');sayw.style.display='none';hsGoing=false;
   scene.innerHTML=`<div class="deco" aria-hidden="true">${deco()}</div>
     <div class="hs-top"><span class="hs-sel">▶ SELECT</span></div>
-    <div class="hm2" id="hm2">${G.map((g,i)=>`<button class="hcard${i===sel?' on':''}" data-i="${i}" style="--c:${g.c};--i:${i}"><span class="hc-cur" aria-hidden="true">▼</span><span class="hc-sp s1" aria-hidden="true">✦</span><span class="hc-sp s2" aria-hidden="true">✦</span><span class="hc-ic">${label(g.id,g.c)}</span><span class="hc-t"><b>${g.name}</b><small>${g.hint||''}</small></span></button>`).join('')}</div>`;
+    <div class="hm2" id="hm2">${G.map((g,i)=>`<button class="hcard${i===sel?' on':''}" data-i="${i}" style="--c:${g.c};--i:${i}"><span class="hc-cur" aria-hidden="true">▼</span><span class="hc-sp s1" aria-hidden="true">✦</span><span class="hc-sp s2" aria-hidden="true">✦</span><span class="hc-t"><b>${g.name}</b><small>${g.hint||''}</small></span></button>`).join('')}</div>`;
   scene.querySelectorAll('.hcard').forEach(b=>{
     b.addEventListener('click',e=>{e.stopPropagation();homeGo(+b.dataset.i)});
     b.addEventListener('mouseenter',()=>{sel=+b.dataset.i;markHome()});
@@ -1346,12 +1359,12 @@ function story(){
   const g=G[1];
   scene.innerHTML=`<div class="gh">${icon('bubble',g.c)}<span>${g.name}</span></div>
     <div class="feed" id="feed">
-      <div class="feed-filter" id="feedFilter"></div>
-      <div class="feed-list" id="feedList" aria-live="polite"></div>
       <section class="feed-more" aria-label="다른 곳의 이야기">
         <h4>더 많은 이야기</h4>
         ${TISTORY_LINKS.map(l=>`<a class="feed-link" href="${l.url}" target="_blank" rel="noopener noreferrer"><span><b>${storyEscape(l.title)}</b><small>${storyEscape(l.sub)}</small></span><i aria-hidden="true">↗</i></a>`).join('')}
       </section>
+      <div class="feed-filter" id="feedFilter"></div>
+      <div class="feed-list" id="feedList" aria-live="polite"></div>
     </div>`;
   fdCat='';fdTag='';fdOpen=new Set();
   loadStoryData();
@@ -1361,7 +1374,8 @@ function feedPosts(){
   STORIES.forEach(cat=>(cat.entries||[]).forEach(e=>rows.push({
     category:cat.title,topic:String(e.topicTitle||''),title:String(e.title||'제목 없음'),date:String(e.date||''),body:e.body
   })));
-  rows.sort((a,b)=>String(b.date).replace(/\./g,'-').localeCompare(String(a.date).replace(/\./g,'-')));
+  const pin=p=>p.category==='안내'?0:1;
+  rows.sort((a,b)=>pin(a)-pin(b)||String(b.date).replace(/\./g,'-').localeCompare(String(a.date).replace(/\./g,'-')));
   return rows;
 }
 function feedSet(cat,tag){fdCat=cat;fdTag=tag;scene.scrollTop=0;drawStory()}
@@ -1391,7 +1405,7 @@ function drawStory(){
     return `<article class="tw${long&&!open?' folded':''}">
       <span class="tw-av" aria-hidden="true">${icon('bubble',G[1].c)}</span>
       <div class="tw-c">
-        <div class="tw-head"><button class="tw-tag" data-pcat="${storyEscape(p.category)}">${storyEscape(p.category)}</button>${p.topic?`<button class="tw-hash" data-pcat="${storyEscape(p.category)}" data-ptag="${storyEscape(p.topic)}">#${storyEscape(p.topic)}</button>`:''}<time>${storyEscape(p.date)}</time></div>
+        <div class="tw-head">${p.category==='안내'?'<span class="tw-pin">📌 고정</span>':''}<button class="tw-tag" data-pcat="${storyEscape(p.category)}">${storyEscape(p.category)}</button>${p.topic?`<button class="tw-hash" data-pcat="${storyEscape(p.category)}" data-ptag="${storyEscape(p.topic)}">#${storyEscape(p.topic)}</button>`:''}<time>${storyEscape(p.date)}</time></div>
         <h3 class="tw-title">${storyEscape(p.title)}</h3>
         <div class="tw-body">${renderStoryBody(p.body)}</div>
         ${long?`<button class="tw-more" data-key="${storyEscape(key)}">${open?'접기':'더 보기'}</button>`:''}
