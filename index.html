@@ -628,6 +628,59 @@ body.night-mode{
 @media(max-width:600px){.url-menu-item{min-height:56px}.url-menu-title{font-size:12px}.url-menu-password{font-size:11px}}
 </style>
 
+<style id="feed-style">
+/* 잡담 피드 */
+.feed{--f-paper:#fffdf7;--f-ink:#2a3140;--f-sub:#667080;--f-line:#e2d6b8;--f-chip:#efe4c6;--f-accent:#b8901f;width:100%;max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.screen.night .feed{--f-paper:#33425a;--f-ink:#f6f3ec;--f-sub:#c3cedd;--f-line:#4f6280;--f-chip:#42536e;--f-accent:#e2c984}
+.feed-tabs{position:sticky;top:calc(-1 * clamp(14px,3vw,28px));z-index:3;display:grid;grid-template-columns:1fr 1fr;background:var(--f-paper);border:2px solid var(--f-ink);box-shadow:3px 3px 0 var(--f-line)}
+.feed-tab{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:10px 8px;background:transparent;color:var(--f-sub);font-family:var(--px);font-size:14px;line-height:1.3;border-bottom:4px solid transparent;word-break:keep-all}
+.feed-tab+.feed-tab{border-left:2px solid var(--f-line)}
+.feed-tab small{padding:1px 7px;background:var(--f-chip);color:var(--f-ink);font-size:11px}
+.feed-tab:hover{color:var(--f-ink)}
+.feed-tab.on{color:var(--f-ink);border-bottom-color:var(--f-accent);background:color-mix(in srgb,var(--f-accent) 10%,var(--f-paper))}
+.feed-chips{display:flex;flex-wrap:wrap;gap:6px}
+.feed-chips:empty{display:none}
+.feed-chip{padding:6px 13px;background:var(--f-chip);color:var(--f-ink);font-family:var(--bd2);font-size:13px;border-radius:999px}
+.feed-chip.on{background:var(--f-ink);color:var(--f-paper)}
+.feed-list{display:flex;flex-direction:column;background:var(--f-paper);border:2px solid var(--f-ink);box-shadow:3px 3px 0 var(--f-line)}
+.tw{display:flex;gap:12px;padding:18px 18px 16px;border-bottom:1px solid var(--f-line)}
+.tw:last-child{border-bottom:0}
+.tw-av{flex:none;display:grid;place-items:center;width:40px;height:40px;background:var(--f-chip);border-radius:50%}
+.tw-av svg{width:22px;height:22px}
+.tw-c{flex:1;min-width:0}
+.tw-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-family:var(--bd2);font-size:12.5px;color:var(--f-sub)}
+.tw-tag{padding:2px 9px;background:var(--f-chip);color:var(--f-ink);font-weight:700;border-radius:999px}
+.tw-title{margin:8px 0 6px;font-family:var(--bd2);font-size:17px;font-weight:700;line-height:1.45;color:var(--f-ink);overflow-wrap:anywhere;word-break:keep-all}
+.tw-body{font-family:var(--bd2);font-size:15px;line-height:1.85;color:var(--f-ink);overflow-wrap:anywhere;word-break:keep-all}
+.tw-body p{margin:0 0 .9em}
+.tw-body p:last-child{margin-bottom:0}
+.tw-body a{color:var(--f-accent);text-decoration:underline}
+.tw-body blockquote{margin:0 0 .9em;padding:4px 12px;border-left:3px solid var(--f-line);color:var(--f-sub)}
+.tw-body ul,.tw-body ol{margin:0 0 .9em;padding-left:1.3em}
+.tw.folded .tw-body{max-height:11.1em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.tw-more{margin-top:8px;padding:5px 0;background:none;color:var(--f-accent);font-family:var(--bd2);font-size:14px;font-weight:700}
+.tw-more:hover{text-decoration:underline}
+.feed-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:40px 18px;text-align:center;font-family:var(--bd2);font-size:14px;line-height:1.7;color:var(--f-sub)}
+.feed-empty b{color:var(--f-ink)}
+.feed-retry{margin-top:4px;padding:8px 14px;background:var(--f-ink);color:var(--f-paper);font-family:var(--bd2);font-size:13px}
+.feed-more{margin-top:8px;padding-top:14px;border-top:2px dashed var(--f-line)}
+.feed-more h4{margin:0 0 8px;font-family:var(--px);font-weight:400;font-size:13px;color:var(--f-sub)}
+.feed-link{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding:13px 16px;background:var(--f-paper);color:var(--f-ink);text-decoration:none;border:2px solid var(--f-ink);box-shadow:3px 3px 0 var(--f-line);transition:transform .12s ease}
+.feed-link:hover{transform:translate(-1px,-1px)}
+.feed-link span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.feed-link b{font-family:var(--bd2);font-size:15px}
+.feed-link small{font-family:var(--bd2);font-size:12.5px;color:var(--f-sub)}
+.feed-link i{flex:none;font-style:normal;font-size:16px;color:var(--f-accent)}
+@media(max-width:600px){
+  .tw{padding:15px 13px 13px;gap:10px}
+  .tw-av{width:34px;height:34px}
+  .tw-title{font-size:16px}
+  .tw-body{font-size:14.5px}
+  .feed-tab{font-size:13px}
+}
+/* 읽기 편하게: 안내 문구 글자 키우기 */
+.hint{font-size:12px}
+</style>
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -733,7 +786,6 @@ let night=false; /* 밝은 화면이 기본 */
 const G=[
   {id:'plat',name:'사용 플랫폼',c:'#8cc4f0',hint:'',icon:'win'},
   {id:'story',name:'잡담',c:'#f3d27a',hint:'가볍게 캐릭터 및 플랫폼 이야기 (tmi 많음)',icon:'bubble'},
-  {id:'cut',name:'바로가기',c:'#f0a3b6',hint:'캐릭터 비하인드 및 이미지 · 티스토리',icon:'bubble'},
 ];
 
 /* ===== 동작 코드 ===== */
@@ -751,6 +803,8 @@ const IC={
   moon:['..kkkk..','.kkk....','kkk.....','kkk.....','kkk.....','kkk.....','.kkk....','..kkkk..'],
 };
 const icon=(n,c,a='#fff',b='#fff')=>spr(IC[n],{k:c,a:a,b:b});
+/* 꾸밈용 색 3가지 (메뉴 개수와 상관없이 사용) */
+const PC=()=>night?PAL.night:PAL.day;
 
 /* 색 섞기 */
 function mixHex(a,b,t){
@@ -834,7 +888,7 @@ function label(id,c){
 /* 메인 꾸밈 요소: 낮은 대비의 도형이 픽셀 단위로 떠오르며, 가끔 모양을 바꿉니다. */
 function rnd(seed){let s=seed;return()=>(s=(s*1664525+1013904223)%4294967296)/4294967296}
 function deco(){
-  const r=rnd(5),P=[...G.map(g=>g.c),night?'#A7D1C3':'#7ea58f'];
+  const r=rnd(5),P=[...PC(),night?'#A7D1C3':'#7ea58f'];
   const shapes={
     diamond:'<path d="M10 1 19 10 10 19 1 10Z"/><rect x="8" y="8" width="4" height="4" fill="currentColor" stroke="none" opacity=".32"/>',
     cross:'<path d="M10 2v16M2 10h16"/><rect x="7.5" y="7.5" width="5" height="5" fill="currentColor" stroke="none" opacity=".32"/>',
@@ -932,27 +986,34 @@ let pos=0,target=0,sel=0,W=0,H=0,R=0,cy=0,raf=0,lastTick=0,drag=null,suppress=0,
 const norm=v=>(((v%N)+N*1.5)%N)-N/2;
 function home(){
   where='home';setLoc('HOME');scene.className='scene home';frame.classList.add('hm');sayw.style.display='';
-  scene.innerHTML=`<div class="deco" style="--g1:${G[0].c};--g2:${G[1].c};--g3:${G[2].c}" aria-hidden="true">${deco()}</div><div class="stage" id="stage"><svg class="track" id="track" aria-hidden="true"></svg></div>`;
+  scene.innerHTML=`<div class="deco" style="--g1:${G[0].c};--g2:${G[1].c};--g3:${PC()[2]}" aria-hidden="true">${deco()}</div><div class="stage" id="stage"><svg class="track" id="track" aria-hidden="true"></svg></div>`;
   stage=$('#stage');track=$('#track');
   cds=G.map((g,i)=>{const b=document.createElement('button');b.className='cd';b.style.setProperty('--c',g.c);b.style.setProperty('--tint',mixHex(g.c,'#ffffff',.78));b.setAttribute('aria-label',g.name);
     b.dataset.id=g.id;b.innerHTML=`<span class="cs"><span class="disc">${disc(g.c)}</span><span class="cf"><span class="c-bk"><span class="c-lab">${label(g.id,g.c)}</span><span class="c-dots"><i style="background:#2a3142"></i><i style="background:${g.c}"></i><i style="background:#f0a3b6"></i></span></span><span class="c-hg"><i></i><i></i><i></i></span></span></span><span class="cn">${g.name}</span>`;
-    b.addEventListener('click',()=>{if(performance.now()<suppress||busy)return;const cur2=((Math.round(target)%N)+N)%N,step=Math.round(norm(i-cur2));if(step!==0)rotate(step);else start(g.id)});
+    b.addEventListener('click',()=>{if(performance.now()<suppress||busy)return;if(N===2){start(g.id);return}const cur2=((Math.round(target)%N)+N)%N,step=Math.round(norm(i-cur2));if(step!==0)rotate(step);else start(g.id)});
     stage.appendChild(b);return b});
   bindDrag();if(ro)ro.disconnect();ro=new ResizeObserver(layout);ro.observe(stage);
   sync(Math.round(target));layout();
-  setHint('◀ ▶ 키 또는 끌어서 돌리기');
+  setHint(N===2?'눌러서 들어가기 · ◀ ▶ 고르고 Enter':'◀ ▶ 키 또는 끌어서 돌리기');
 }
 function layout(){
   if(!stage)return;W=stage.clientWidth;H=stage.clientHeight;if(!W)return;
   R=W<560?W*.48:Math.max(W*.62,230);cy=H*.5;const py=cy+R;
   track.setAttribute('viewBox',`0 0 ${W} ${H}`);
   const ringRadii=W<560?[Math.max(20,R*.46),R*.74,R*1.02]:[R-90,R,R+90];
-  track.innerHTML=`<g id="tg">`+ringRadii.map((r,k)=>`<circle cx="${W/2}" cy="${py}" r="${r}" fill="none" stroke="${night?G[k].c:mixHex(G[k].c,'#2a3142',.4)}" stroke-width="${W<560?3:4}" stroke-dasharray="${W<560?'3 '+(k===1?10:16):'4 '+(k===1?14:22)}" opacity="${night?(k===1?.55:.3):(k===1?.95:.65)}" shape-rendering="crispEdges"/>`).join('')+`</g>`;
+  track.innerHTML=`<g id="tg">`+ringRadii.map((r,k)=>`<circle cx="${W/2}" cy="${py}" r="${r}" fill="none" stroke="${night?PC()[k]:mixHex(PC()[k],'#2a3142',.4)}" stroke-width="${W<560?3:4}" stroke-dasharray="${W<560?'3 '+(k===1?10:16):'4 '+(k===1?14:22)}" opacity="${night?(k===1?.55:.3):(k===1?.95:.65)}" shape-rendering="crispEdges"/>`).join('')+`</g>`;
   draw();
 }
 function draw(){
   if(!W)return;const py=cy+R;
   cds.forEach((el,i)=>{
+    if(N===2){
+      const a2=(i===0?-.62:.62)*STEP*Math.PI/180,on=i===sel;
+      const x2=Math.round((W/2+R*Math.sin(a2))/4)*4,y2=Math.round((py-R*Math.cos(a2))/4)*4;
+      el.style.transform=`translate(${x2}px,${y2}px) translate(-50%,-50%) scale(${on?1:.9})`;
+      el.style.opacity=1;el.style.zIndex=on?10:9;el.style.filter=on?'none':'brightness(.92)';el.classList.toggle('on',on);
+      return;
+    }
     const d=norm(i-pos),a=d*STEP*Math.PI/180,ad=Math.abs(d);
     const x=Math.round((W/2+R*Math.sin(a))/4)*4,y=Math.round((py-R*Math.cos(a))/4)*4;
     el.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) scale(${(1-.12*Math.min(ad,1.3)).toFixed(3)})`;
@@ -961,7 +1022,7 @@ function draw(){
     el.style.filter=`brightness(${(1-.1*Math.min(ad,1)).toFixed(2)})`;
     el.classList.toggle('on',ad<.5);
   });
-  const g=$('#tg');if(g)g.setAttribute('transform',`rotate(${-pos*STEP} ${W/2} ${py})`);
+  const g=$('#tg');if(g)g.setAttribute('transform',`rotate(${N===2?0:-pos*STEP} ${W/2} ${py})`);
 }
 function sync(i){
   sel=((i%N)+N)%N;const say=$('#say');
@@ -975,7 +1036,7 @@ function stepAnim(now=0){
   if(Math.abs(target-pos)<.006){pos=target;raf=0;draw();return}
   draw();raf=requestAnimationFrame(stepAnim);
 }
-function rotate(n){target+=n;sync(Math.round(target));if(!raf)raf=requestAnimationFrame(stepAnim)}
+function rotate(n){if(N===2){sync(sel+n);draw();return}target+=n;sync(Math.round(target));if(!raf)raf=requestAnimationFrame(stepAnim)}
 function finishDrag(e){
   if(!drag||(e&&e.pointerId!==drag.pointerId))return;
   stage.classList.remove('dragging');
@@ -983,7 +1044,7 @@ function finishDrag(e){
   drag=null;
 }
 function bindDrag(){
-  stage.addEventListener('pointerdown',e=>{if(where!=='home'||busy||e.button>0)return;drag={pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,startPos:pos,moved:false}});
+  stage.addEventListener('pointerdown',e=>{if(where!=='home'||busy||e.button>0||N===2)return;drag={pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,startPos:pos,moved:false}});
   stage.addEventListener('pointermove',e=>{
     if(!drag||e.pointerId!==drag.pointerId)return;
     const dx=e.clientX-drag.startX,dy=e.clientY-drag.startY;
@@ -1030,7 +1091,7 @@ async function enter(id){
 
 /* 1. 사용 플랫폼 : 왼쪽에서 고르면 오른쪽에 주소와 설명을 표시합니다. */
 const pad2=n=>String(n).padStart(2,'0');
-function platTone(i){return ([...G.map(g=>g.c),night?'#A7D1C3':'#7ea58f'])[i%4]}
+function platTone(i){return ([...PC(),night?'#A7D1C3':'#7ea58f'])[i%4]}
 function platDomain(p){try{return new URL(p.url).hostname.replace(/^www\./i,'')}catch(_){return ''}}
 function platValid(p){return !!p&&/^https?:\/\//i.test(p.url||'')}
 function platMono(p){return Array.from(String(p.name||'?').trim())[0]||'?'}
@@ -1159,124 +1220,81 @@ async function loadStoryData(){
     storyLoadState='error';storyLoadError=String(err&&err.message||err);STORIES=[];drawStory();
   }
 }
+/* 잡담 피드: 상단 탭(안내 / 캐릭터·플랫폼 잡담) → 트위터처럼 위에서 아래로 글이 이어집니다. */
+const TISTORY_LINKS=[
+  {title:'플랫폼, 캐릭터 외 기타 이야기',sub:'완전 잡담 · 티스토리',url:'https://asdad2323.tistory.com/'},
+  {title:'캐릭터 비하인드 및 이미지',sub:'티스토리 · 비밀글 비밀번호 1',url:'https://think10191.tistory.com/'}
+];
+const FEED_NOTICE='안내';
+let fdTab=0,fdFilter='',fdOpen=new Set();
 function story(){
   const g=G[1];
   scene.innerHTML=`<div class="gh">${icon('bubble',g.c)}<span>${g.name}</span></div>
-    <div class="blog-shell" id="blogShell">
-      <aside class="blog-sidebar" id="blogSidebar">
-        <div class="blog-side-label">카테고리</div>
-        <p class="blog-side-intro">분류를 열면 그 안의 글 목록이 펼쳐져요.</p>
-        <div class="blog-side-list" id="blogCategoryList"></div>
-      </aside>
-      <main class="blog-main">
-        <article class="blog-article" id="blogArticle" aria-live="polite"></article>
-      </main>
+    <div class="feed" id="feed">
+      <div class="feed-tabs" role="tablist" id="feedTabs"></div>
+      <div class="feed-chips" id="feedChips"></div>
+      <div class="feed-list" id="feedList" aria-live="polite"></div>
+      <section class="feed-more" aria-label="다른 곳의 이야기">
+        <h4>더 많은 이야기</h4>
+        ${TISTORY_LINKS.map(l=>`<a class="feed-link" href="${l.url}" target="_blank" rel="noopener noreferrer"><span><b>${storyEscape(l.title)}</b><small>${storyEscape(l.sub)}</small></span><i aria-hidden="true">↗</i></a>`).join('')}
+      </section>
     </div>`;
-  stLevel='list';stCat=0;stTopic=-1;stEntry=0;stAccordionOpen=false;stEditing=false;stEditTarget=null;
+  fdTab=0;fdFilter='';fdOpen=new Set();
   loadStoryData();
 }
-function storyTagsFor(category){
-  if(!category)return [];
-  return [...new Set((category.entries||[]).map(entry=>String(entry.topicTitle||'기타')))].filter(Boolean);
+function feedPosts(){
+  const rows=[];
+  STORIES.forEach(cat=>(cat.entries||[]).forEach(e=>rows.push({
+    category:cat.title,topic:String(e.topicTitle||''),title:String(e.title||'제목 없음'),date:String(e.date||''),body:e.body
+  })));
+  rows.sort((a,b)=>String(b.date).replace(/\./g,'-').localeCompare(String(a.date).replace(/\./g,'-')));
+  return rows;
 }
-function storyTags(){return storyTagsFor(STORIES[stCat])}
-function storyVisibleEntries(){
-  if(!STORIES.length||!STORIES[stCat])return [];
-  const cat=STORIES[stCat],tags=storyTags();
-  const all=cat.entries||[];
-  const filtered=stTopic<0?all:all.filter(entry=>String(entry.topicTitle||'기타')===tags[stTopic]);
-  return filtered.map(entry=>({
-    title:String(entry.title||'제목 없음'),date:String(entry.date||''),body:Array.isArray(entry.body)?entry.body:[],
-    categoryTitle:cat.title,topicTitle:String(entry.topicTitle||'기타')
-  })).sort((a,b)=>{
-    const da=String(a.date||'').replace(/\./g,'-'),db=String(b.date||'').replace(/\./g,'-');
-    return db.localeCompare(da);
-  });
-}
-function storyItems(){return storyVisibleEntries()}
-function storyIndex(){return stEntry}
-function setStoryIndex(i){stEntry=i}
-function storyOpen(){stAccordionOpen=true;stLevel='article';drawStory()}
-function storyBack(){
-  if(stLevel==='article'){stLevel='list';drawStory()}
-  else exit();
-}
-function storySelect(i){stEntry=i;stAccordionOpen=true;stLevel='article';drawStory()}
-function storyArticleEmpty(){
-  return `<div class="blog-article-empty">${icon('bubble',G[1].c)}<strong>읽고 싶은 글을 골라 주세요.</strong><span>왼쪽에서 카테고리를 펼치고 제목을 누르면 이 자리에 본문이 나와요.</span></div>`;
-}
-function makeStoryPanel(category,index,isOpen){
-  const tags=storyTagsFor(category);
-  const selectedTags=index===stCat?stTopic:-1;
-  const safeSelected=selectedTags>=tags.length?-1:selectedTags;
-  const counts=(tag)=> (category.entries||[]).filter(entry=>String(entry.topicTitle||'기타')===tag).length;
-  const tagButtons=`<div class="blog-topics"><button class="blog-topic${safeSelected<0?' on':''}" data-topic="-1" data-cat-owner="${index}">전체 ${(category.entries||[]).length}</button>${tags.map((tag,i)=>`<button class="blog-topic${i===safeSelected?' on':''}" data-topic="${i}" data-cat-owner="${index}">${storyEscape(tag)} ${counts(tag)}</button>`).join('')}</div>`;
-  let entries;
-  if(index===stCat){entries=storyVisibleEntries();}
-  else{entries=(category.entries||[]).map(entry=>({title:String(entry.title||'제목 없음'),date:storyDisplayDate(entry.date),body:Array.isArray(entry.body)?entry.body:String(entry.body||'').split(/\n\s*\n/).filter(Boolean),categoryTitle:category.title,topicTitle:String(entry.topicTitle||'기타')})).sort((a,b)=>String(b.date).localeCompare(String(a.date)));}
-  const postMarkup=entries.length
-    ? `<div class="blog-list-heading">게시글 ${entries.length}개</div><section class="blog-postlist" aria-label="${storyEscape(category.title)} 게시글">${entries.map((entry,i)=>{
-        const excerpt=storyBodyPlainText(entry.body);
-        return `<button class="blog-post${index===stCat&&i===stEntry?' on':''}" data-post="${i}" data-cat-owner="${index}"><span class="blog-post-title">${storyEscape(entry.title)}</span><span class="blog-post-meta">${storyEscape(entry.topicTitle)}　·　${storyEscape(entry.date)}</span><span class="blog-post-excerpt">${storyEscape(excerpt.slice(0,76))}${excerpt.length>76?'…':''}</span></button>`;
-      }).join('')}</section>`
-    : `<div class="blog-status">이 카테고리에는 아직 게시글이 없어요.</div>`;
-  return `<div class="blog-cat-panel-content">${tagButtons}${postMarkup}</div>`;
+function feedTabPosts(tab){
+  return feedPosts().filter(p=>tab===0?p.category===FEED_NOTICE:p.category!==FEED_NOTICE);
 }
 function drawStory(){
-  const categoryList=$('#blogCategoryList'),article=$('#blogArticle'),shell=$('#blogShell');
-  if(!categoryList||!article||!shell)return;
-  if(storyLoadState==='loading'){
-    categoryList.innerHTML='';article.innerHTML='<div class="blog-status">잡담 게시글을 불러오고 있어요…</div>';setHint('잡담 게시글 불러오는 중…');return;
-  }
+  const tabs=$('#feedTabs'),chips=$('#feedChips'),list=$('#feedList');
+  if(!tabs||!chips||!list)return;
+  const counts=[feedTabPosts(0).length,feedTabPosts(1).length];
+  tabs.innerHTML=['안내','캐릭터 · 플랫폼 잡담'].map((t,i)=>`<button class="feed-tab${i===fdTab?' on':''}" role="tab" aria-selected="${i===fdTab}" data-tab="${i}">${t}${storyLoadState==='ready'?`<small>${counts[i]}</small>`:''}</button>`).join('');
+  tabs.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{fdTab=+b.dataset.tab;fdFilter='';scene.scrollTop=0;drawStory()}));
+  if(storyLoadState==='loading'){chips.innerHTML='';list.innerHTML='<div class="feed-empty">글을 불러오고 있어요…</div>';setHint('잡담 불러오는 중…');return}
   if(storyLoadState==='error'){
-    categoryList.innerHTML='';
-    article.innerHTML=`<div class="blog-status"><strong>게시글을 불러오지 못했어요.</strong><p>GitHub 저장소에 <code>data/stories.json</code> 파일이 있는지, 홈페이지가 GitHub Pages 주소에서 열려 있는지 확인해 주세요.</p><p>오류: ${storyEscape(storyLoadError)}</p><button class="st-action" id="stRetry">다시 불러오기</button></div>`;
-    $('#stRetry').addEventListener('click',loadStoryData);setHint('게시글 불러오기 오류 · Esc로 홈으로');return;
+    chips.innerHTML='';
+    list.innerHTML=`<div class="feed-empty"><b>글을 불러오지 못했어요.</b><span>잠시 후 다시 시도해 주세요. (${storyEscape(storyLoadError)})</span><button class="feed-retry" id="stRetry">다시 불러오기</button></div>`;
+    $('#stRetry').addEventListener('click',loadStoryData);setHint('불러오기 오류 · Esc 홈으로');return;
   }
-  if(!STORIES.length){
-    categoryList.innerHTML='<div class="blog-status">아직 카테고리가 없어요.</div>';
-    article.innerHTML='<div class="blog-article-empty"><strong>잡담 보관함</strong><span>Pages CMS에서 첫 게시글을 저장하면 여기에 표시됩니다.</span></div>';
-    setHint('게시글은 Pages CMS에서 관리');return;
-  }
-  stCat=Math.max(0,Math.min(stCat,STORIES.length-1));
-  if(!STORIES[stCat].entries)STORIES[stCat].entries=[];
-  const activeCat=STORIES[stCat];
-  const activeTags=storyTagsFor(activeCat);
-  if(stTopic>=activeTags.length)stTopic=-1;
-  let activeEntries=storyVisibleEntries();
-  if(activeEntries.length)stEntry=Math.max(0,Math.min(stEntry,activeEntries.length-1));else stEntry=0;
-  categoryList.innerHTML=STORIES.map((category,i)=>{
-    const count=(category.entries||[]).length;
-    const isOpen=stAccordionOpen&&i===stCat;
-    return `<section class="blog-category-item${isOpen?' expanded':''}"><button class="blog-cat" data-cat="${i}" aria-expanded="${isOpen?'true':'false'}" aria-controls="blog-category-panel-${i}"><span class="blog-cat-name">${storyEscape(category.title)}</span><small class="blog-cat-count">${count}</small><span class="blog-cat-chevron" aria-hidden="true"></span></button><div id="blog-category-panel-${i}" class="blog-cat-panel${isOpen?' open':''}" aria-hidden="${isOpen?'false':'true'}"><div class="blog-cat-panel-inner">${makeStoryPanel(category,i,isOpen)}</div></div></section>`;
+  let posts=feedTabPosts(fdTab);
+  if(fdTab===1){
+    const cats=[...new Set(posts.map(p=>p.category))];
+    chips.innerHTML=cats.length>1?['',...cats].map(c=>`<button class="feed-chip${c===fdFilter?' on':''}" data-chip="${storyEscape(c)}">${c?storyEscape(c):'전체'}</button>`).join(''):'';
+    chips.querySelectorAll('[data-chip]').forEach(b=>b.addEventListener('click',()=>{fdFilter=b.dataset.chip;drawStory()}));
+    if(fdFilter)posts=posts.filter(p=>p.category===fdFilter);
+  }else chips.innerHTML='';
+  if(!posts.length){list.innerHTML='<div class="feed-empty">아직 글이 없어요.</div>'}
+  else list.innerHTML=posts.map(p=>{
+    const key=p.category+'|'+p.title+'|'+p.date;
+    const long=storyBodyPlainText(p.body).length>260;
+    const open=fdOpen.has(key);
+    const tag=p.category===FEED_NOTICE?p.topic:(p.category+(p.topic?' · '+p.topic:''));
+    return `<article class="tw${long&&!open?' folded':''}">
+      <span class="tw-av" aria-hidden="true">${icon('bubble',G[1].c)}</span>
+      <div class="tw-c">
+        <div class="tw-head"><span class="tw-tag">${storyEscape(tag)}</span><time>${storyEscape(p.date)}</time></div>
+        <h3 class="tw-title">${storyEscape(p.title)}</h3>
+        <div class="tw-body">${renderStoryBody(p.body)}</div>
+        ${long?`<button class="tw-more" data-key="${storyEscape(key)}">${open?'접기':'더 보기'}</button>`:''}
+      </div>
+    </article>`;
   }).join('');
-  categoryList.querySelectorAll('[data-cat]').forEach(button=>button.addEventListener('click',()=>{
-    const next=Number(button.dataset.cat);
-    if(next===stCat&&stAccordionOpen){stAccordionOpen=false;stLevel='list';article.innerHTML=storyArticleEmpty();}
-    else{stCat=next;stTopic=-1;stEntry=0;stAccordionOpen=true;stLevel='list';article.innerHTML=storyArticleEmpty();}
-    drawStory();
+  list.querySelectorAll('.tw-more').forEach(b=>b.addEventListener('click',()=>{
+    const k=b.dataset.key;if(fdOpen.has(k))fdOpen.delete(k);else fdOpen.add(k);drawStory();
   }));
-  categoryList.querySelectorAll('[data-topic]').forEach(button=>button.addEventListener('click',()=>{
-    stCat=Number(button.dataset.catOwner);stTopic=Number(button.dataset.topic);stEntry=0;stAccordionOpen=true;stLevel='list';article.innerHTML=storyArticleEmpty();drawStory();
-  }));
-  categoryList.querySelectorAll('[data-post]').forEach(button=>button.addEventListener('click',()=>{
-    stCat=Number(button.dataset.catOwner);stAccordionOpen=true;
-    stEntry=Number(button.dataset.post);stLevel='article';scene.scrollTop=0;drawStory();
-  }));
-  activeEntries=storyVisibleEntries();
-  if(stLevel==='article'&&activeEntries.length){
-    stEntry=Math.max(0,Math.min(stEntry,activeEntries.length-1));
-    const selected=activeEntries[stEntry],prev=activeEntries[stEntry-1],next=activeEntries[stEntry+1];
-    shell.classList.add('article-open');
-    article.innerHTML=`<button class="blog-back" data-blog-back>← 게시글 목록</button><div class="blog-article-kicker"><span>${storyEscape(selected.categoryTitle)}</span><span>/</span><span>${storyEscape(selected.topicTitle)}</span></div><h3>${storyEscape(selected.title)}</h3><div class="blog-article-date">${storyEscape(selected.date)}</div><div class="blog-article-body">${renderStoryBody(selected.body)}</div><nav class="blog-nav" aria-label="글 이동"><button class="blog-nav-btn" data-nav="-1"${prev?'':' disabled'}><span>◀ 위의 글</span><b>${prev?storyEscape(prev.title):'첫 번째 글이에요'}</b></button><button class="blog-nav-btn next" data-nav="1"${next?'':' disabled'}><span>아래 글 ▶</span><b>${next?storyEscape(next.title):'마지막 글이에요'}</b></button></nav>`;
-    const back=article.querySelector('[data-blog-back]');if(back)back.addEventListener('click',()=>{stLevel='list';drawStory()});
-    article.querySelectorAll('[data-nav]').forEach(button=>button.addEventListener('click',()=>{stEntry+=Number(button.dataset.nav);scene.scrollTop=0;drawStory()}));
-  }else{
-    shell.classList.remove('article-open');
-    article.innerHTML=storyArticleEmpty();
-  }
-  setHint(stLevel==='article'?'▲ ▼ 글 고르기 · Esc 목록으로':'카테고리를 펼쳐 태그와 게시글을 찾아보세요 · Esc 홈으로');
+  setHint('◀ ▶ 탭 바꾸기 · ▲ ▼ 스크롤 · Esc 홈으로');
 }
+function storyItems(){return feedTabPosts(fdTab)}
+function storyBack(){exit()}
 
 /* 이미지가 없거나 주소가 깨진 경우 파일명 대신 보기 좋은 표지 일러스트를 표시합니다. */
 function albumArtSvg(index){
@@ -1403,21 +1421,10 @@ function press(k){
     else if(k==='a')openPlat();
     else if(k==='b')exit();
   }else if(where==='story'){
-    const items=storyItems();
-    if(k==='u'||k==='d'){
-      if(items.length){const next=(storyIndex()+(k==='d'?1:items.length-1))%items.length;setStoryIndex(next);drawStory();}
-    }else if(k==='l'||k==='r'){
-      if(stLevel==='article'&&items.length){
-        const n=stEntry+(k==='r'?1:-1);
-        if(n>=0&&n<items.length){stEntry=n;scene.scrollTop=0;drawStory()}
-      }
-    }else if(k==='a'){
-      if(storyLoadState!=='ready'||!STORIES.length)return;
-      if(stLevel==='article'){
-        const before=scene.scrollTop;scene.scrollBy(0,140);
-        if(scene.scrollTop===before)toast('글을 다 읽었어요. Esc로 목록으로 돌아갈 수 있어요.');
-      }else if(items.length)storyOpen();
-    }else if(k==='b')storyBack();
+    if(k==='l'||k==='r'){fdTab=k==='r'?1:0;fdFilter='';scene.scrollTop=0;drawStory()}
+    else if(k==='u')scene.scrollBy(0,-140);
+    else if(k==='d')scene.scrollBy(0,140);
+    else if(k==='b')exit();
   }else if(where==='cut'){
     const L=ALBUMS.length;
     if(!L)return;
