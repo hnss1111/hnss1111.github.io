@@ -20,6 +20,7 @@ main{width:min(440px,100%);margin:0 auto;min-height:100vh;display:flex;flex-dire
 
 .btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:20px 22px;border:1px solid var(--line);border-radius:18px;font-size:18px;font-weight:700;text-align:left;transition:background .15s}
 .btn:hover{background:var(--hover)}
+.btn small{display:block;margin-top:3px;font-size:14px;font-weight:400;color:var(--sub)}
 .arrow{color:var(--sub);font-weight:400;transition:transform .2s}
 .btn[aria-expanded="true"] .arrow{transform:rotate(90deg)}
 
@@ -42,7 +43,7 @@ main{width:min(440px,100%);margin:0 auto;min-height:100vh;display:flex;flex-dire
   <div class="plats" id="plats" hidden></div>
 
   <a class="btn" href="https://think10191.tistory.com/">
-    <span>티스토리</span><span class="arrow" aria-hidden="true">↗</span>
+    <span>티스토리<small>이미지 · 작은 안내 · 잡담이 있어요</small></span><span class="arrow" aria-hidden="true">↗</span>
   </a>
 </main>
 
