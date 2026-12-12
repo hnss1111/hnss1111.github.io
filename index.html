@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{
-  --bg:#fff;--fg:#0f1419;--sub:#536471;--line:#eff3f4;--hover:rgba(15,20,25,.04);
+  --bg:#f3f4f6;--card:#fff;--fg:#0f1419;--sub:#536471;--line:#e6e8eb;--hover:rgba(15,20,25,.04);
   --font:'Pretendard',-apple-system,'Segoe UI','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
   color-scheme:light;
 }
@@ -18,17 +18,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 
 main{width:min(440px,100%);margin:0 auto;min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:40px 20px}
 
-.btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:20px 22px;border:1px solid var(--line);border-radius:18px;font-size:18px;font-weight:700;text-align:left;transition:background .15s}
-.btn:hover{background:var(--hover)}
+.btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:20px 22px;border:1px solid var(--line);border-radius:18px;background:var(--card);font-size:18px;font-weight:700;text-align:left;transition:background .15s}
+.btn:hover{background:#fafafa}
 .btn small{display:block;margin-top:3px;font-size:14px;font-weight:400;color:var(--sub)}
 .arrow{color:var(--sub);font-weight:400;transition:transform .2s}
 .btn[aria-expanded="true"] .arrow{transform:rotate(90deg)}
 
-.plats{display:flex;flex-direction:column;margin:-4px 0 4px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.plats{display:flex;flex-direction:column;background:var(--card);margin:-4px 0 4px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .plats[hidden]{display:none}
 .plat{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 22px;border-top:1px solid var(--line)}
 .plat:first-child{border-top:0}
-.plat:hover{background:var(--hover)}
+.plat:hover{background:#fafafa}
 .plat b{display:block;font-size:16px}
 .plat span{display:block;margin-top:2px;font-size:14px;color:var(--sub);line-height:1.5}
 .plat i{font-style:normal;color:var(--sub)}
@@ -43,7 +43,7 @@ main{width:min(440px,100%);margin:0 auto;min-height:100vh;display:flex;flex-dire
   <div class="plats" id="plats" hidden></div>
 
   <a class="btn" href="https://think10191.tistory.com/">
-    <span>티스토리<small>이미지 · 작은 안내 · 잡담이 있어요</small></span><span class="arrow" aria-hidden="true">↗</span>
+    <span>티스토리<small>이미지 · 작은 안내 · 잡담이 있어요 (비밀번호는 1)</small></span><span class="arrow" aria-hidden="true">↗</span>
   </a>
 </main>
 
