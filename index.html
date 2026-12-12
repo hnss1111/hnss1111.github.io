@@ -681,6 +681,24 @@ body.night-mode{
 /* 읽기 편하게: 안내 문구 글자 키우기 */
 .hint{font-size:12px}
 </style>
+<style id="home-simple">
+/* 심플한 홈: 카드 두 장 */
+.hm2{position:relative;z-index:1;flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,250px));justify-content:center;align-content:center;gap:clamp(20px,5vw,56px);padding:12px}
+.hcard{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:14px 14px 16px;background:var(--panel);color:var(--ink);text-align:center;box-shadow:4px 0 0 var(--bd),-4px 0 0 var(--bd),0 4px 0 var(--bd),0 -4px 0 var(--bd),8px 8px 0 color-mix(in srgb,var(--c) 40%,transparent);transition:transform .12s steps(2),box-shadow .12s steps(2)}
+.hc-ic{display:block;aspect-ratio:20/16;overflow:hidden;background:color-mix(in srgb,var(--c) 18%,#fff);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,var(--bd))}
+.screen.night .hc-ic{background:color-mix(in srgb,var(--c) 22%,var(--panel))}
+.hc-ic svg{display:block;width:100%;height:100%}
+.hc-t{display:flex;flex-direction:column;gap:6px}
+.hcard b{font-family:var(--px);font-weight:400;font-size:clamp(16px,1.9vw,20px);line-height:1.3}
+.hcard small{font-family:var(--bd2);font-size:13px;line-height:1.5;color:var(--dim);word-break:keep-all}
+.hcard:hover,.hcard.on{transform:translateY(-4px);box-shadow:4px 0 0 var(--c),-4px 0 0 var(--c),0 4px 0 var(--c),0 -4px 0 var(--c),8px 12px 0 color-mix(in srgb,var(--c) 45%,transparent)}
+.hcard:focus-visible{outline:3px dashed var(--c);outline-offset:8px}
+@media(max-width:560px){
+  .hm2{grid-template-columns:minmax(0,1fr);gap:22px;max-width:340px;width:100%;margin:0 auto}
+  .hcard{flex-direction:row;align-items:center;text-align:left;padding:12px}
+  .hc-ic{flex:none;width:96px}
+}
+</style>
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -784,7 +802,7 @@ async function loadCatalogData(){
 const PAL={night:['#9bc4e8','#e2c984','#e3aabd'],day:['#7aa6cc','#d2b567','#d691a4']};
 let night=false; /* 밝은 화면이 기본 */
 const G=[
-  {id:'plat',name:'사용 플랫폼',c:'#8cc4f0',hint:'',icon:'win'},
+  {id:'plat',name:'사용 플랫폼',c:'#8cc4f0',hint:'자주 쓰는 플랫폼 바로가기',icon:'win'},
   {id:'story',name:'잡담',c:'#f3d27a',hint:'가볍게 캐릭터 및 플랫폼 이야기 (tmi 많음)',icon:'bubble'},
 ];
 
@@ -985,17 +1003,15 @@ const STEP=40,N=G.length;
 let pos=0,target=0,sel=0,W=0,H=0,R=0,cy=0,raf=0,lastTick=0,drag=null,suppress=0,stage,track,cds=[],ro;
 const norm=v=>(((v%N)+N*1.5)%N)-N/2;
 function home(){
-  where='home';setLoc('HOME');scene.className='scene home';frame.classList.add('hm');sayw.style.display='';
-  scene.innerHTML=`<div class="deco" style="--g1:${G[0].c};--g2:${G[1].c};--g3:${PC()[2]}" aria-hidden="true">${deco()}</div><div class="stage" id="stage"><svg class="track" id="track" aria-hidden="true"></svg></div>`;
-  stage=$('#stage');track=$('#track');
-  cds=G.map((g,i)=>{const b=document.createElement('button');b.className='cd';b.style.setProperty('--c',g.c);b.style.setProperty('--tint',mixHex(g.c,'#ffffff',.78));b.setAttribute('aria-label',g.name);
-    b.dataset.id=g.id;b.innerHTML=`<span class="cs"><span class="disc">${disc(g.c)}</span><span class="cf"><span class="c-bk"><span class="c-lab">${label(g.id,g.c)}</span><span class="c-dots"><i style="background:#2a3142"></i><i style="background:${g.c}"></i><i style="background:#f0a3b6"></i></span></span><span class="c-hg"><i></i><i></i><i></i></span></span></span><span class="cn">${g.name}</span>`;
-    b.addEventListener('click',()=>{if(performance.now()<suppress||busy)return;if(N===2){start(g.id);return}const cur2=((Math.round(target)%N)+N)%N,step=Math.round(norm(i-cur2));if(step!==0)rotate(step);else start(g.id)});
-    stage.appendChild(b);return b});
-  bindDrag();if(ro)ro.disconnect();ro=new ResizeObserver(layout);ro.observe(stage);
-  sync(Math.round(target));layout();
-  setHint(N===2?'눌러서 들어가기 · ◀ ▶ 고르고 Enter':'◀ ▶ 키 또는 끌어서 돌리기');
+  where='home';setLoc('HOME');scene.className='scene home';frame.classList.add('hm');sayw.style.display='none';
+  scene.innerHTML=`<div class="deco" aria-hidden="true">${deco()}</div><div class="hm2" id="hm2">${G.map((g,i)=>`<button class="hcard${i===sel?' on':''}" data-i="${i}" style="--c:${g.c}"><span class="hc-ic">${label(g.id,g.c)}</span><span class="hc-t"><b>${g.name}</b><small>${g.hint||''}</small></span></button>`).join('')}</div>`;
+  scene.querySelectorAll('.hcard').forEach(b=>{
+    b.addEventListener('click',()=>{if(busy)return;start(G[+b.dataset.i].id)});
+    b.addEventListener('mouseenter',()=>{sel=+b.dataset.i;markHome()});
+  });
+  setHint('눌러서 들어가기 · ◀ ▶ 고르고 Enter');
 }
+function markHome(){scene.querySelectorAll('.hcard').forEach((b,i)=>b.classList.toggle('on',i===sel))}
 function layout(){
   if(!stage)return;W=stage.clientWidth;H=stage.clientHeight;if(!W)return;
   R=W<560?W*.48:Math.max(W*.62,230);cy=H*.5;const py=cy+R;
@@ -1079,8 +1095,11 @@ async function transition(g,label,fn,curveAfter){
   }
   busy=false;
 }
-function start(id){if(id==='cut')externalUrlPage='menu';const g=G.find(x=>x.id===id);transition(g,'LOADING',()=>enter(id),false)}
-function exit(){if(where==='home')return;const g=G.find(x=>x.id===where);transition(g,'SAVING',()=>{clearInterval(tm);home()},true)}
+function start(id){if(busy)return;const g=G.find(x=>x.id===id);history.pushState({hnssMenu:id},'');transition(g,'LOADING',()=>enter(id),false)}
+function doExit(){if(where==='home')return;const g=G.find(x=>x.id===where);transition(g,'SAVING',()=>{clearInterval(tm);home()},true)}
+/* 휴대폰 뒤로가기를 누르면 창이 닫히지 않고 홈으로 돌아옵니다. */
+function exit(){if(where==='home'||busy)return;if(history.state&&history.state.hnssMenu)history.back();else doExit()}
+addEventListener('popstate',()=>{if($('#lb').classList.contains('on')){$('#lb').classList.remove('on');return}if(where!=='home'){if(busy){history.pushState({hnssMenu:where},'');return}doExit()}});
 async function enter(id){
   if(id==='plat'||id==='cut') await loadCatalogData();
   where=id;frame.classList.remove('hm');sayw.style.display='none';const g=G.find(x=>x.id===id);setLoc('▶ '+g.name);
@@ -1222,8 +1241,7 @@ async function loadStoryData(){
 }
 /* 잡담 피드: 상단 탭(안내 / 캐릭터·플랫폼 잡담) → 트위터처럼 위에서 아래로 글이 이어집니다. */
 const TISTORY_LINKS=[
-  {title:'플랫폼, 캐릭터 외 기타 이야기',sub:'완전 잡담 · 티스토리',url:'https://asdad2323.tistory.com/'},
-  {title:'캐릭터 비하인드 및 이미지',sub:'티스토리 · 비밀글 비밀번호 1',url:'https://think10191.tistory.com/'}
+  {title:'플랫폼, 캐릭터 외 기타 이야기',sub:'완전 잡담 · 티스토리',url:'https://asdad2323.tistory.com/'}
 ];
 const FEED_NOTICE='안내';
 let fdTab=0,fdFilter='',fdOpen=new Set();
@@ -1413,7 +1431,7 @@ function press(k){
   if($('#lb').classList.contains('on')){if(k==='b'||k==='a')$('#lb').classList.remove('on');return}
   if(busy)return;
   if(where==='home'){
-    if(k==='l')rotate(-1);else if(k==='r')rotate(1);else if(k==='a')start(G[sel].id);
+    if(k==='l'||k==='r'){sel=(sel+(k==='r'?1:N-1))%N;markHome()}else if(k==='a')start(G[sel].id);
   }else if(where==='plat'){
     if(!PLATFORMS.length){if(k==='b')exit();return}
     if(k==='u'||k==='l')platMove(-1);
